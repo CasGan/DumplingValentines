@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="
+      default-src 'self';
+      img-src 'self' data:;
+      media-src 'self';
+      style-src 'self' 'unsafe-inline';
+      script-src 'self';
+      connect-src 'self';">
+  <title>MyBae 💚🐱🥟</title>
+  <link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+
+  <div class="confetti-container"></div>
+  <div class="frame-container">
+    <!-- Frame fills viewport (no scroll) -->
+    <div class="frame" role="img" aria-label="Decorative frame"></div>
+
+    <!-- Content inside the frame's white area -->
+    <div class="frame-content">
+      <div class="dumplings">
+        <button type="button" class="dumpling" aria-label="Eat dumpling"><img src="assets/images/dumpling.png" alt=""></button>
+        <button type="button" class="dumpling" aria-label="Eat dumpling"><img src="assets/images/dumpling.png" alt=""></button>
+        <button type="button" class="dumpling" aria-label="Eat dumpling"><img src="assets/images/dumpling.png" alt=""></button>
+        <button type="button" class="dumpling" aria-label="Eat dumpling"><img src="assets/images/dumpling.png" alt=""></button>
+        <button type="button" class="dumpling" aria-label="Eat dumpling"><img src="assets/images/dumpling.png" alt=""></button>
+        <button type="button" class="dumpling" aria-label="Eat dumpling"><img src="assets/images/dumpling.png" alt=""></button>
+        <button type="button" class="dumpling" aria-label="Eat dumpling"><img src="assets/images/dumpling.png" alt=""></button>
+        <button type="button" class="dumpling" aria-label="Eat dumpling"><img src="assets/images/dumpling.png" alt=""></button>
+        <button type="button" class="dumpling" aria-label="Eat dumpling"><img src="assets/images/dumpling.png" alt=""></button>
+      </div>
+
+      <!-- Final message (hidden until all dumplings are eaten) -->
+      <div class="final-message-wrapper hidden">
+        <p class="final-message" aria-live="polite">
+          💚 All the dumplings are gone... but my love for you remains! 💚
+        </p>
+      </div>
+    </div>
+    
+    <!-- One cat at the bottom -->
+    <div class="cat-wrapper">
+      <img src="assets/images/angry_cat.png" alt="Cat" class="cat">
+    </div>
+  </div>
+
+  <button type="button" class="restart-btn hidden"> Restart 💚</button>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

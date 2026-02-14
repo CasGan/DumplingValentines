@@ -1,0 +1,274 @@
+  /* Reset */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    overflow: hidden;
+    height: 100%;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+  }
+
+  /* Full-window frame container: no scroll */
+  .frame-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    min-height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(180deg, #b8d4a8 0%, #9bc49a 50%, #7eb87e 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Frame image: takes up entire window (contain so full frame visible) */
+  .frame {
+    position: absolute;
+    inset: 0;
+    background: url('../assets/images/frame.png') center center / contain no-repeat;
+    pointer-events: none;
+  }
+
+  /* Content area: inside the frame's white rectangle */
+  .frame-content {
+    position: absolute;
+    top: 14%;
+    left: 14%;
+    right: 14%;
+    bottom: 28%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .frame-content > * {
+    pointer-events: auto;
+  }
+
+  /* Dumplings: arranged in a heart shape inside frame */
+  .dumplings {
+    position: absolute;
+    left: 50%;
+    top: 50%; 
+    width: min(70vmin, 500px);
+    aspect-ratio: 1/1;;
+    transform: translate(-50%, -50%) translateY(15%) scale(.92);
+    transform-origin: center;
+
+  }
+
+  .dumpling {
+    position: absolute;
+    width: clamp(64px, 11vw, 110px);
+    height: auto;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, opacity 0.25s ease;
+    transform: translate(-50%, -50%);
+  }
+
+  /* Heart shape positions (left %, top %) */
+  .dumpling:nth-child(1)  { left: 35%; top: 12%; }
+  .dumpling:nth-child(2)  { left: 65%; top: 12%; }
+  .dumpling:nth-child(3)  { left: 22%; top: 28%; }
+  .dumpling:nth-child(4)  { left: 50%; top: 22%; }
+  .dumpling:nth-child(5)  { left: 78%; top: 28%; }
+  .dumpling:nth-child(6)  { left: 38%; top: 42%; }
+  .dumpling:nth-child(7)  { left: 62%; top: 42%; }
+  .dumpling:nth-child(8)  { left: 50%; top: 58%; }
+  .dumpling:nth-child(9)  { left: 50%; top: 35%; }
+
+  .dumpling img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .dumpling:hover {
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+
+  /* Dumpling "chomped" animation: shrinks and fades in place */
+  .dumpling.eaten {
+    pointer-events: none;
+    animation: chompedInPlace 0.28s ease-in forwards;
+  }
+
+  @keyframes chompedInPlace {
+    0% {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: translate(-50%, -50%) scale(0.1);
+      opacity: 0;
+    }
+  }
+
+  /* Cat: one at the bottom; can move to dumpling via --tx, --ty */
+  .cat-wrapper {
+    position: absolute;
+    bottom: 22%;
+    left: 50%;
+    transform: translateX(-50%) translateX(18vmin) translate(var(--tx, 0), var(--ty, 0));
+    z-index: 2;
+    /* transition: transform 0.22s ease-out; */
+  }
+
+  .cat-wrapper.going-to-dumpling {
+    z-index: 3;
+  }
+
+  .cat {
+    width: clamp(120px, 24vw, 200px);
+    height: auto;
+    display: block;
+    animation: idle 2s ease-in-out infinite alternate;
+  }
+
+  /* Idle: subtle bounce/sway */
+  @keyframes idle {
+    from { transform: translateY(0) scale(1); }
+    to   { transform: translateY(-6px) scale(1.02); }
+  }
+
+  .cat.chomp {
+    animation: chomp 0.28s ease-out forwards;
+  }
+
+  @keyframes chomp {
+    0%   { transform: translateY(0) scale(1); }
+    35%  { transform: translateY(-12px) scale(1.15); }
+    70%  { transform: translateY(-4px) scale(1.05); }
+    100% { transform: translateY(0) scale(1); }
+  }
+
+  /* Heart cat reveal when all dumplings are eaten */
+  .cat.reveal-heart {
+    animation: catReveal 0.6s ease-out forwards;
+  }
+
+  @keyframes catReveal {
+    from { opacity: 0; transform: translateY(8px) scale(0.95); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Final message */
+
+  .final-message-wrapper {
+    position: absolute;
+    top: 25%;
+    left: 50%;
+  
+    transform:
+      translate(-50%, -50%)
+      translateY(14vmin);
+  
+    max-width: min(42ch, 80%);
+    pointer-events: none;
+  }
+
+  .final-message {
+  opacity: 0;
+
+  font-size: clamp(1rem, 2.2vmin, 1.35rem);
+  line-height: 1.45;
+  text-align: center;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+
+  padding: 0.6em 1em;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 16px;
+  backdrop-filter: blur(6px);
+
+  transform: translateY(8px);
+}
+
+.final-message-wrapper:not(.hidden) .final-message {
+  animation: messageFadeIn 0.6s ease-out forwards;
+}
+
+.final-message-wrapper.hidden {
+  display: none;
+}
+
+@keyframes messageFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.restart-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+
+  padding: 12px 22px;
+  font-size: 16px;
+
+  background-color: #8ac926;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  z-index: 10;
+}
+
+.restart-btn:hover {
+  background-color: #6ea51f;
+  transform: scale(1.05);
+}
+
+.restart-btn.hidden {
+  display: none;
+}
+
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -50px;
+  transform: translateX(0) rotate(0deg) scale(1);
+  animation-fill-mode: forwards;
+  animation-timing-function: linear;
+}
+
+/* Wiggle after settling */
+@keyframes wiggle {
+  0%   { transform: translateX(var(--endX,0)) translateY(var(--endY,100vh)) rotate(var(--endR,0deg)) scale(var(--endS,1)); }
+  25%  { transform: translateX(calc(var(--endX,0) + 2px)) translateY(var(--endY,100vh)) rotate(var(--endR,0deg)) scale(var(--endS,1)); }
+  50%  { transform: translateX(calc(var(--endX,0) - 2px)) translateY(var(--endY,100vh)) rotate(var(--endR,0deg)) scale(var(--endS,1)); }
+  75%  { transform: translateX(calc(var(--endX,0) + 1px)) translateY(var(--endY,100vh)) rotate(var(--endR,0deg)) scale(var(--endS,1)); }
+  100% { transform: translateX(var(--endX,0)) translateY(var(--endY,100vh)) rotate(var(--endR,0deg)) scale(var(--endS,1)); }
+}
+
+.confetti-piece.settled {
+  animation: wiggle 3s infinite ease-in-out;
+}
+
+
+@keyframes driftFall {
+  0% {
+    transform: translateX(var(--startX,0)) translateY(0) rotate(var(--startR,0deg)) scale(var(--startS,1));
+  }
+  100% {
+    transform: translateX(var(--endX,0)) translateY(var(--endY,100vh)) rotate(var(--endR,360deg)) scale(var(--endS,1));
+  }
+}
